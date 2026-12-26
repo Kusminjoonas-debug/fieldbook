@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101510" />
+  <meta name="description" content="A focused ARK Survival Evolved breeding and tame companion." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>ARK — Fieldbook</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Fieldbook overview"><span class="brand-mark">A</span><span><b>FIELD</b><small>ARK COMPANION</small></span></a>
+      <div class="server-chip"><span class="live-dot"></span><span><small>FIELD PROFILE</small><b id="serverName">The Island · Solo</b></span><button class="icon-btn" id="editProfile" title="Edit profile">···</button></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="creatures"><span class="nav-icon">♧</span>Creature log <span class="nav-count" id="creatureCount">0</span></button>
+        <button class="nav-item" data-view="breeding"><span class="nav-icon">◉</span>Breeding lab</button>
+        <button class="nav-item" data-view="workspace"><span class="nav-icon">⌖</span>Map workspace</button>
+        <button class="nav-item" data-view="guide"><span class="nav-icon">▤</span>Field guide</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tribe-card"><div class="tribe-icon">✳</div><div><small>YOUR FIELD NOTES</small><b>Saved on this device</b></div></div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="profile"><div class="avatar">S</div><div><b>Survivor</b><small>Local profile</small></div><button class="icon-btn" id="exportData" title="Export backup">↗</button></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="crumb"><span>FIELDBOOK</span><i>/</i><b id="pageLabel">Overview</b></div><div class="top-actions"><button class="capture-btn" id="captureScreen"><span>▣</span> Capture screen</button><button class="icon-btn sound-toggle" id="soundToggle" title="Toggle interface sounds">♪</button><button class="avatar tiny">S</button></div></header>
+      <div id="viewRoot" class="view-root"></div>
+      <footer class="app-footer"><span>FIELD NOTES · LOCAL FIRST</span><span>ARK: Survival Evolved companion <i>•</i> Unofficial fan tool</span></footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <input id="importFile" type="file" accept="application/json" hidden />
+  <script src="app.js"></script>
+</body>
+</html>

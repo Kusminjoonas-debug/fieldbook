@@ -1,0 +1,6 @@
+node_modules/
+release/
+npm-debug.log*
+.DS_Store
+ARK-Fieldbook-source.zip
+AGENTS.md

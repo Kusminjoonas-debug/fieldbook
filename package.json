@@ -1,0 +1,56 @@
+{
+  "name": "ark-fieldbook",
+  "version": "1.0.1",
+  "description": "A local-first ARK Survival Evolved breeding and tame companion",
+  "main": "main.cjs",
+  "author": "Fieldbook",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:portable": "electron-builder --win portable --x64",
+    "release": "electron-builder --win nsis --x64 --publish always"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "community.fieldbook.ark",
+    "productName": "ARK Fieldbook",
+    "directories": {
+      "output": "release"
+    },
+      "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "manifest.webmanifest",
+      "icon.svg",
+      "sw.js",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Kusminjoonas-debug",
+      "repo": "fieldbook",
+      "releaseType": "release"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
