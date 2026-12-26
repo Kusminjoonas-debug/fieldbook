@@ -4,7 +4,7 @@
   "description": "A local-first ARK Survival Evolved breeding and tame companion.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101510",
-  "theme_color": "#101510",
+  "background_color": "#071329",
+  "theme_color": "#071329",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
