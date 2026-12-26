@@ -1,6 +1,6 @@
 {
   "name": "ark-fieldbook",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A local-first ARK Survival Evolved breeding and tame companion",
   "main": "main.cjs",
   "author": "Fieldbook",
@@ -30,6 +30,8 @@
       "sw.js",
       "main.cjs",
       "preload.cjs",
+      "crosshair.html",
+      "crosshair.css",
       "package.json"
     ],
     "win": {

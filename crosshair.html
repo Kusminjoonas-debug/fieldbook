@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="crosshair.css"><title>Fieldbook Crosshair Overlay</title></head>
+<body>
+  <div id="crosshair" aria-hidden="true"><i class="arm top"></i><i class="arm right"></i><i class="arm bottom"></i><i class="arm left"></i><i class="center-dot"></i><i class="ring"></i></div>
+  <script>
+    const el = document.getElementById('crosshair');
+    const paint = s => {
+      const size = Math.max(6, Math.min(64, Number(s.size) || 22));
+      const thickness = Math.max(1, Math.min(8, Number(s.thickness) || 2));
+      const gap = Math.max(0, Math.min(32, Number(s.gap) || 0));
+      const vars = { '--size': `${size}px`, '--thickness': `${thickness}px`, '--gap': `${gap}px`, '--color': s.color || '#27e7e2', '--opacity': `${Math.max(20, Math.min(100, Number(s.opacity) || 100)) / 100}` };
+      Object.entries(vars).forEach(([k,v]) => el.style.setProperty(k,v));
+      el.className = `preset-${s.preset || 'classic'}${s.outline ? ' has-outline' : ''}${s.dot ? ' has-dot' : ''}`;
+      document.body.style.display = s.enabled ? 'block' : 'none';
+    };
+    if (window.fieldbookCrosshair) {
+      window.fieldbookCrosshair.getState().then(paint);
+      window.fieldbookCrosshair.onState(paint);
+    }
+  </script>
+</body>
+</html>
